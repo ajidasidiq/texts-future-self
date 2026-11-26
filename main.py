@@ -19,6 +19,12 @@ def main() -> None:
     text = TEXT.strip()
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry must be 1-200 characters, got {len(text)}")
+    if text != TEXT:
+        raise ValueError("entry has leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if any(ord(c) < 32 or ord(c) == 127 for c in text):
+        raise ValueError("entry contains a control character")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
